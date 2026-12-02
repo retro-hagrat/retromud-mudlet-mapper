@@ -15,9 +15,11 @@ function rmap.commands.help()
         { "rmap where", "re-sync position from the room you are in" },
         { "rmap scan", "peer every exit of this room and map the stubs" },
         { "rmap undo", "remove the last auto-created room" },
+        { "rmap update", "check for a newer mapper and GUI now" },
+        { "rmap autoupdate on|off", "update by itself when you connect (default on)" },
         { "rmap area [name]", "show, or pin, the area new rooms go into (default: their origin room's)" },
     }) do
-        rmap.out(string.format("  <cyan>%-16s<reset>%s", c[1], c[2]), "markup")
+        rmap.out(string.format("  <cyan>%-24s<reset>%s", c[1], c[2]), "markup")
     end
 end
 
@@ -196,6 +198,13 @@ function rmap.commands.undo()
     T.notify()
     rmap.out("undo: removed '" .. e.name .. "' (room " .. e.id .. ")", "ok")
     return true
+end
+
+function rmap.commands.update() rmap.update.check(true) end
+
+function rmap.commands.autoupdate(arg)
+    if arg == "on" or arg == "off" then rmap.update.setEnabled(arg == "on") end
+    rmap.out("autoupdate: " .. (rmap.update.enabled() and "on" or "off"), "ok")
 end
 
 function rmap.command(arg)

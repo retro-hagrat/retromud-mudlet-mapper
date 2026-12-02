@@ -12,7 +12,7 @@ if rmap and rmap.stop then rmap.stop() end
 rmap = {}
 rmap.restart = wasStarted
 rmap.name = "retromud-mapper"
-rmap.version = "0.0.27"
+rmap.version = "0.0.28"
 rmap.inits = {}
 rmap.started = false
 rmap.mapping = false

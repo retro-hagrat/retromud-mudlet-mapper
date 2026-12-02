@@ -97,6 +97,7 @@ this repo, not in the artifact.
 | `50_builder` | the **only** module that writes the map graph: fingerprint matching, coordinate-first dedupe, room/area/exits creation, stub semantics, special exits, merge/undo support |
 | `60_speedwalk` | `doSpeedWalk()` contract (reads `speedWalkDir`/`speedWalkPath`), confirmed-per-step engine (send → wait for resolved block), abort on move-fail |
 | `70_ui` | Geyser container, `Geyser.Mapper` pane, status label, buttons; geometry persisted; `rmap ui off` kill-switch |
+| `75_update` | on `sysConnectionEvent`, reads the Mudlet package repository index and installs a newer `retromud-mapper` and `retromud-gui`; `rmap update`, `rmap autoupdate on\|off` |
 | `80_commands` | all aliases: `rmap start/stop`, `rmap goto <room>`, `rmap path`, `rmap where`, `rmap scan`, `rmap undo`, `rmap fix`, `rmap save/load`, `rmap prompt/exits/fail <pat>` (`rmap prompt` deferred to Phase 6), `rmap debug`, `rmap ui`, `rmap reload`, `rmap help` |
 
 Module boundaries are the test contract: capture produces room events without

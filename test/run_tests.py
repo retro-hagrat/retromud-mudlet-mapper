@@ -36,6 +36,11 @@ def main():
     print((sd.stdout + sd.stderr).strip())
     if sd.returncode:
         return 2
+    up = subprocess.run([lua(), os.path.join(HERE, "update_test.lua"), body],
+                        capture_output=True, text=True)
+    print((up.stdout + up.stderr).strip())
+    if up.returncode:
+        return 2
     j = subprocess.run([lua(), os.path.join(HERE, "jobs_test.lua"), body, CAP],
                        capture_output=True, text=True)
     print((j.stdout + j.stderr).strip())

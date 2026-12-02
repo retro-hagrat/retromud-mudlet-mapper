@@ -15,7 +15,9 @@ built into one self-contained `.mpackage` for distribution.
 
 Useful first commands: `rmap where` re-syncs your position, `rmap scan` maps every exit of the current room, `rmap undo` removes the last auto-created room.
 
-To update, uninstall the installed mapper package (`retromud-mapper`, or `retromud` if you have the old name) in the Package Manager, then install the new file.
+Updates: each time you connect, the mapper checks [packages.mudlet.org](https://packages.mudlet.org/) and installs a newer mapper or GUI by itself. Type `rmap autoupdate off` to stop that, and `rmap update` to check by hand.
+
+To update from a version before 0.0.28, or a package named `retromud`, uninstall the installed mapper package (`retromud-mapper`, or `retromud` if you have the old name) in the Package Manager, then install the new file.
 
 ## Documentation
 
